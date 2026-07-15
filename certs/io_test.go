@@ -209,5 +209,5 @@ func TestServerCertificates(t *testing.T) {
 	certs, err := certs.ServerCertificates("tcp", "valid-isrgrootx1.letsencrypt.org:443")
 	require.NoError(t, err)
 	require.NotNil(t, certs)
-	require.Equal(t, 2, len(certs))
+	require.Equal(t, 3, len(certs))
 }
