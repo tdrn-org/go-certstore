@@ -1,4 +1,6 @@
 name: build
+permissions:
+  contents: read
 
 on:
   - workflow_dispatch
@@ -15,20 +17,21 @@ jobs:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     services:
       pebble:
-        image: letsencrypt/pebble
+        image: ghcr.io/letsencrypt/pebble
         ports:
           - 14000:14000
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version-file: 'go.mod'
           check-latest: true
       - name: Run Build
         run: make check
       - name: Run SonarQube
-        uses: SonarSource/sonarqube-scan-action@v5
+        if: ${{ env.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v8
