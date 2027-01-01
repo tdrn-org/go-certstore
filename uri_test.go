@@ -39,7 +39,7 @@ func TestInvalidStoreURI(t *testing.T) {
 	require.Error(t, err)
 }
 
-func checkURI(t *testing.T, uri string, basePath string, name string) {
+func checkURI(t *testing.T, uri, basePath string, name string) {
 	registry, err := certstore.NewStoreFromURI(uri, basePath)
 	require.NoError(t, err)
 	require.NotNil(t, registry)
